@@ -3,3 +3,6 @@
 DerivedData/
 *.xcuserstate
 xcuserdata/
+node_modules/
+dist/
+ios/SnakeClash/WebGame/

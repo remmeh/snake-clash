@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {Arena,WORLD,wrap,distance} from '../public/engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {Arena,WORLD,wrap,distance} from '../src/engine.js';
 function random(){let s=1234;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 test('eating a rival releases a shower of yellow food and rewards the player',()=>{const a=new Arena(random());const rival=a.snakes[1];const before=a.food.length;a.eatSnake(a.player,rival);assert.equal(rival.alive,false);assert.ok(a.food.length-before>=35);assert.equal(a.eaten,1);assert.equal(a.score,50);assert.equal(a.events[0].type,'eat');assert.ok(a.food.slice(before).every(f=>f.value===2));});
 test('head collision with a smaller snake eats it',()=>{const a=new Arena(random());const p=a.player,r=a.snakes[1];a.snakes=[p,r];p.mass=100;r.mass=30;p.protected=r.protected=0;r.x=p.x+5;r.y=p.y;r.trail=[{x:r.x,y:r.y}];a.update(.016,{angle:0});assert.equal(r.alive,false);assert.equal(a.over,false);});

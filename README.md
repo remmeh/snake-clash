@@ -1,77 +1,38 @@
 # Snake Clash
 
-A fullscreen native iPad snake arena built with SpriteKit and SwiftUI. An earlier Canvas web version is also included in `public/` as a separate preview.
+Snake Clash is a standalone browser game with a Three.js arena, touch controls, and the soundtrack and power-ups from the original iPad game. [Play on GitHub Pages](https://remmeh.github.io/snake-clash/).
 
-## Run the iPad app in Xcode
+## Play locally
 
-1. Open `ios/SnakeClash.xcodeproj` in Xcode.
-2. Select the **SnakeClash** scheme and an iPad simulator, then press **Run** (⌘R).
-3. To run on your own iPad, connect it to your Mac, choose the iPad as the destination, and select your Apple ID's development team under **Signing & Capabilities**. Enable Developer Mode on the iPad if Xcode requests it. You can use a Personal Team for local testing. If the bundle identifier is already taken, change it to a unique value.
-
-The app supports iPadOS 17+, portrait and landscape, and runs fully offline. The arena, snake rendering, floating touch joystick, food, and burst effects use SpriteKit. SwiftUI provides native menus, HUD, pause, help, and a six-color snake picker. Your chosen color, mute preference, and personal best save on the device. Status and home indicator overlays hide during play; controls respect safe areas.
-
-The iPad app no longer uses WKWebView, HTML, or JavaScript. Edit `ios/SnakeClash/GameWorld.swift` for gameplay and `ios/SnakeClash/SnakeClashApp.swift` for rendering and interface. The legacy `ios:sync` command only updates the old web bundle and is not part of the native build.
-
-## Native controls
-
-Drag anywhere in the arena to steer. Hold BOOST with another finger to dash. The pause button freezes the game; switching away pauses automatically. Pick Lavender, Mint, Coral, Sky, Gold, or Lime before a round. Eat smaller snakes to release yellow balls, collect the balls to grow, and avoid bigger snakes. Your tail is safe and arena edges wrap.
-
-## Native audio
-
-A gentle synthesized pad and bell melody loop during play. Collecting yellow balls plays a short chime; eating a rival plays a rising reward chime with a rounded pop. When your snake dies, a descending cue plays as the round ends. Dot sounds are rate-limited during large food showers. All audio is synthesized locally and works offline. The speaker button on the start menu and in the arena mutes both ambience and effects. Audio pauses with gameplay and when the app leaves the foreground, respects iPad Silent Mode, and mixes with other apps' music.
-
-`GameAudio.swift` handles native AVFoundation playback and audio interruptions; `SoundSynthesis.swift` creates the original PCM sounds.
-
-## Verify the native game
+Use Node.js 20.19+, 22.12+, or a newer supported release.
 
 ```sh
-npm run test:native
+npm ci
+npm run dev
 ```
 
-The checks exercise the Swift simulation, player-only collection signals, and generated audio: WAV format, duration, signal level, smooth looping, and sound tails. The iPad Simulator build has also been checked. Running on a physical iPad requires signing with your Apple account.
+Open http://localhost:5173. To play from an iPad on the same Wi-Fi, open the Network URL printed by Vite. Drag to steer on a touch screen and hold Boost with a second finger. On desktop, steer with the mouse, arrow keys, or WASD, and boost with Space. Use the pause button, P, or Escape to pause. The game also pauses when you switch away.
 
-## Play the web preview locally
-
-Requires Node.js 20 or newer.
+## Build and host
 
 ```sh
-npm start
+npm run build
+npm run preview
 ```
 
-Open http://localhost:5173 on your computer. To play on an iPad connected to the same Wi-Fi, open `http://YOUR-MAC-LOCAL-IP:5173` in Safari. Your Mac's local IP is listed in System Settings → Wi-Fi → Details → TCP/IP. Allow incoming connections if macOS asks. Keep the server running.
+GitHub Pages serves the contents of `dist/` from the root of the `gh-pages` branch. To publish an update, build on `master`, then copy the contents of `dist/` (including `.nojekyll`) to the `gh-pages` branch, commit, and push that branch. Remove obsolete build files from the publishing branch when replacing the build.
 
-In Safari, tap Share → Add to Home Screen to create an app icon. This is a Home Screen web app, not an App Store binary. For access away from your Mac and offline installation, host the `public` directory on an HTTPS static host. The service worker caches the game on HTTPS (or localhost); it is unavailable over a plain HTTP LAN address.
+The first successful load caches the game, including its sounds, for offline play. In iPad Safari, use Share → Add to Home Screen to launch it like an app. The browser needs WebGL 2.
 
-## Web preview controls
+The browser stores your round, best score, snake color, and sound preference on the current site. Active rounds autosave every ten seconds and on pause. Reload to resume, or confirm New game to start over. Saves from the native app live in its own storage and do not transfer automatically.
 
-- **iPad:** Drag anywhere in the arena to steer using the floating joystick. Hold BOOST with another finger to dash.
-- **Desktop:** Move the mouse over the arena, or use WASD / arrow keys. Hold Space to boost.
-- **Pause:** Use the pause button, P, or Escape. Switching away from the app pauses automatically.
-- Touch smaller snakes to turn them into yellow balls. Collect the balls to grow. Bigger snakes can eat you. Similar-sized snakes pass safely. Your tail is safe, and arena edges wrap around.
-- Your best score saves on this device. Sound is optional and starts muted.
+`npm test` runs the browser game's simulation tests. The historical SpriteKit app remains in `ios/`. The web build reuses its checked-in audio clips and requires no Xcode tooling.
 
-## Verify the web preview
+## Install the offline iPad app
 
-```sh
-npm test
-```
+Run `npm ci` and `npm run build:ipad` before building in Xcode. Open `ios/SnakeClash.xcodeproj`, select your iPad and signing team, and run the SnakeClash scheme. Repeat the asset build before installing updates to the game.
 
-Tests cover snake collisions, yellow ball drops, collecting food, boost energy, wrapping, and a 100-second simulated round. The Xcode simulator build has also been checked. Physical iPad signing and App Store distribution require your Apple account.
-
-
-## Saved rounds and performance
-
-The native app saves an active round every ten seconds and whenever it pauses or leaves the foreground. Relaunching restores it paused; tap Keep on snacking to continue. Score, size, position, rivals, food, energy, and pending rival respawns are preserved. A completed round clears the resumable save.
-
-Xcode updates using the same bundle identifier preserve these local saves, best score, color, and mute preference. Deleting the app or changing its bundle identifier does not carry that data over. A force quit can lose up to ten seconds of active play.
-
-Rendering uses a shared dot/glow texture for food and bursts, fewer snake path segments, and skips rebuilding a stationary arena. Collision comparisons avoid repeated square roots; HUD values only publish when changed. Physical-device frame-rate measurements are still needed to quantify the improvement.
-
-
-Startup now displays a branded loading view until the first arena frame is ready. Saved-round decoding and world setup run off the UI thread. Synthesized audio is bundled as WAV files, avoiding waveform generation when Play is tapped. The initial iPad launch background matches the arena.
-
-Rivals large enough to eat the player have a red body outline and a BIGGER label. The warning disappears as the player grows past that threshold. Starting a new game from a paused or restored round requires confirmation.
-
+The app opens the bundled Three.js game and audio in WebKit with no server or sign-in. Rounds and preferences save on the device. When updating an older SpriteKit installation, the app can pick up your best score, snake color, and mute preference. Three.js starts with its own round.
 
 ## Power-ups
 
@@ -86,4 +47,4 @@ Up to six labeled pickups drift around the arena. A new one can spawn every 12 s
 - Golden Appetite: six seconds of 50% extra growth from food only.
 - Chill Burst: slows rivals within 260 arena points by 25% for three seconds.
 
-Active effects and countdowns appear above snakes and in the player's score panel. Ghost becomes translucent, Shield has a cyan ring, and Big Bite updates red danger outlines. All durations use simulation time, so pausing freezes them. Pickups, effects, cooldowns and chill timers survive saving; older saves remain compatible.
+Active effects and countdowns appear above snakes and in the player's score panel. Ghost becomes translucent, Shield has a cyan halo, and Big Bite updates red danger outlines. Pausing freezes effect timers. Pickups, effects, cooldowns and chill timers survive browser saves.

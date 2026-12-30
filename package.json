@@ -4,10 +4,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
     "test": "node --test",
-    "ios:sync": "node scripts/sync-ios.mjs",
-    "test:native": "sh scripts/test-native.sh"
+    "test:native": "sh scripts/test-native.sh",
+    "build": "vite build && node scripts/build-offline.mjs",
+    "build:ipad": "vite build --mode ipad && node scripts/package-ipad.mjs",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
   }
 }
