@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121321">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A glowing 3D snake arena. Eat smaller rivals, collect power-ups, and grow.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>Snake Clash</title>
+  <script type="module" crossorigin src="./assets/index-DABR1cvQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CDnf1ffr.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <a class="brand" href="./" aria-label="Snake Clash home"><img src="./icon.svg" alt=""><span>snake<span>clash</span></span></a>
+      <div class="top-actions">
+        <button id="sound" class="icon" aria-label="Mute sound" title="Sound">♪</button>
+        <button id="help" class="icon" aria-label="How to play" title="How to play">?</button>
+        <button id="pause" class="icon" aria-label="Pause game" title="Pause" hidden>Ⅱ</button>
+      </div>
+    </header>
+    <section class="arena" aria-label="Snake Clash arena">
+      <canvas id="game" aria-label="3D snake arena" tabindex="0"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <div class="hud" id="hud" hidden>
+        <div class="score"><span>Score</span><strong id="score">0</strong><span id="effect" hidden></span></div>
+        <aside class="board"><h2>Top snakes</h2><ol id="leaders"></ol></aside>
+        <p id="notice" role="status"></p>
+        <button id="boost" class="boost" aria-label="Hold to boost"><span>ϟ</span>Boost<i id="energy"></i></button>
+      </div>
+      <div id="joystick" hidden><div></div></div>
+      <div class="overlay" id="overlay">
+        <section class="menu" aria-labelledby="title">
+          <p class="record">Personal best <strong id="best">0</strong></p>
+          <h1 id="title">Small snake.<br><em>Big appetite.</em></h1>
+          <p id="description">Eat smaller snakes, scoop up the gold, and grow big enough to take on the arena.</p>
+          <div id="picker"><span id="selected-name">Snake color · Lavender</span><div id="colors" aria-label="Choose your snake color"></div></div>
+          <button id="play" class="primary" disabled>Loading arena…</button>
+          <button id="new-game" class="secondary" hidden>New game</button>
+          <button id="home-screen-tip" class="home-screen-tip" type="button" aria-haspopup="dialog" hidden>Add to Home Screen</button>
+        </section>
+      </div>
+    </section>
+    <footer><span class="desktop-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or mouse to steer <span class="separator">/</span> <kbd>Space</kbd> to boost</span><span class="touch-guide">Drag to steer <span class="separator">/</span> Hold boost to dash</span><span class="world-label"><i></i> Solo arena</span></footer>
+  </main>
+  <dialog id="help-dialog">
+    <div class="dialog-head"><h2>How to play</h2><button class="icon" aria-label="Close instructions" data-close>×</button></div>
+    <p>Drag to steer on a touch screen. On a desktop, use your mouse, arrow keys, or WASD. Hold Boost or Space to dash.</p>
+    <p>Smaller rivals burst into yellow balls. Eat them to grow. A red outline means a snake can eat you.</p>
+    <h3>Power-ups</h3>
+    <p>Touch a floating crystal to collect it. Rivals can grab them too. Effects don’t stack, and there’s a short cooldown between pickups.</p>
+    <ul id="powers"></ul>
+  </dialog>
+  <dialog id="restart-dialog">
+    <h2>Start a new game?</h2>
+    <p>This replaces your current round. Your best score and settings carry over.</p>
+    <div class="dialog-actions"><button class="secondary" data-close>Keep my round</button><button id="restart" class="primary">Start fresh</button></div>
+  </dialog>
+  <dialog id="home-screen-dialog" aria-labelledby="home-screen-heading">
+    <div class="dialog-head">
+      <h2 id="home-screen-heading">Add Snake Clash to your Home Screen</h2>
+      <button class="icon" type="button" aria-label="Close Home Screen tip" data-close>×</button>
+    </div>
+    <ol class="install-steps">
+      <li>Open Snake Clash in Safari on your iPad and tap <strong>Share</strong>.</li>
+      <li>Tap <strong>Add to Home Screen</strong>. If it’s hidden, tap <strong>View More</strong> first.</li>
+      <li>Turn on <strong>Open as Web App</strong> if offered, then tap <strong>Add</strong>.</li>
+    </ol>
+  </dialog>
+</body>
+</html>
